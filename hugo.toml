@@ -39,6 +39,8 @@ copyright = '© Dmitry Gusev · Posts [CC BY 4.0](https://creativecommons.org/li
   env = 'production'
   description = 'Notes on frontend, Backstage, agent development and the engineering around them.'
   author = 'Dmitry Gusev'
+  # Single-author blog: keep the author in feeds and metadata, hide it in post meta lines.
+  hideAuthor = true
   mainSections = ['posts']
 
   # Light/dark toggle, defaulting to the reader's system preference.
