@@ -1,7 +1,7 @@
 # blog.gusevda.com
 
 Source of [blog.gusevda.com](https://blog.gusevda.com), Dmitry Gusev's engineering blog:
-frontend, Backstage, agent development and whatever comes next.
+agent development and whatever comes next.
 
 Built with [Hugo](https://gohugo.io) on the [PaperMod](https://github.com/adityatelange/hugo-PaperMod)
 theme and deployed to GitHub Pages by GitHub Actions.

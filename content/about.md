@@ -1,14 +1,13 @@
 ---
 title: About
-description: Who writes this blog and what it covers.
 hiddenInRss: true
 ShowReadingTime: false
 ShowToc: false
 ShowPostNavLinks: false
 ---
 
-I'm Dmitry Gusev, a software engineer. I write here about the engineering I do: frontend,
-Backstage, agent development and whatever comes next.
+I'm Dmitry, a software engineer working on frontend, developer experience and AI agents.
+I write here about the engineering I do.
 
 You can find my work on [GitHub](https://github.com/gusevda) and reach me on
 [LinkedIn](https://www.linkedin.com/in/dgusev/).
