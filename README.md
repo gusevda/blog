@@ -32,6 +32,8 @@ hugo --panicOnWarning      # the same check CI runs (drafts excluded, warnings f
 
 Each post is a folder (a Hugo leaf bundle) under `content/posts/`. The folder name is the URL
 slug, so `content/posts/my-post/` is served at `/posts/my-post/`. Images sit next to the post.
+How posts read is in [STYLE.md](STYLE.md); to draft or edit one with an agent, use the
+`write-post` skill, and check any post with `scripts/lint-post.sh <post>`.
 
 ```sh
 hugo new content posts/my-post/index.md
