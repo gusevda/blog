@@ -2,6 +2,10 @@
 
 Hugo blog on the PaperMod theme. See README.md for the full guide.
 
+How posts read (voice, banned patterns, shape, accuracy, confidentiality) lives in
+[STYLE.md](STYLE.md). Drafting or editing a post with an agent goes through the `write-post`
+skill ([.agents/skills/write-post/SKILL.md](.agents/skills/write-post/SKILL.md)).
+
 ## Posts
 
 - One folder per post: `content/posts/<slug>/index.md`, images beside it. The folder name is
