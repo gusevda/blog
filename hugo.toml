@@ -1,0 +1,67 @@
+# Site configuration. All customization lives here and in this repo's own override files
+# (layouts/, assets/css/extended/); never edit themes/PaperMod.
+
+baseURL = 'https://blog.gusevda.com/'
+locale = 'en-us'
+title = 'Dmitry Gusev'
+theme = 'PaperMod'
+
+enableRobotsTXT = true
+
+# Footer license notice (PaperMod renders site.Copyright through markdownify).
+copyright = '© Dmitry Gusev · Posts [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Code [MIT](https://github.com/gusevda/blog/blob/main/LICENSE)'
+
+# Topics are tags only: no categories.
+[taxonomies]
+  tag = 'tags'
+
+# Syntax highlighting with Hugo's built-in Chroma; PaperMod ships the Chroma CSS classes.
+[markup.highlight]
+  codeFences = true
+  guessSyntax = false
+  noClasses = false
+
+[menus]
+  [[menus.main]]
+    name = 'Posts'
+    pageRef = '/posts'
+    weight = 10
+  [[menus.main]]
+    name = 'Tags'
+    pageRef = '/tags'
+    weight = 20
+  [[menus.main]]
+    name = 'About'
+    pageRef = '/about'
+    weight = 30
+
+[params]
+  env = 'production'
+  description = 'Notes on frontend, Backstage, agent development and the engineering around them.'
+  author = 'Dmitry Gusev'
+  mainSections = ['posts']
+
+  # Light/dark toggle, defaulting to the reader's system preference.
+  defaultTheme = 'auto'
+  disableThemeToggle = false
+
+  ShowReadingTime = true
+  ShowToc = true
+  TocOpen = false
+  ShowPostNavLinks = true
+  ShowCodeCopyButtons = true
+  ShowRssButtonInSectionTermList = true
+
+  [params.homeInfoParams]
+    Title = 'Dmitry Gusev'
+    Content = 'Engineering notes on frontend, Backstage, agent development and whatever comes next.'
+
+  [[params.socialIcons]]
+    name = 'github'
+    url = 'https://github.com/gusevda'
+  [[params.socialIcons]]
+    name = 'linkedin'
+    url = 'https://www.linkedin.com/in/dgusev/'
+  [[params.socialIcons]]
+    name = 'rss'
+    url = '/index.xml'

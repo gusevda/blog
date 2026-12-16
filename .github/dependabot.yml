@@ -1,0 +1,14 @@
+# Weekly PRs for the CI actions and the PaperMod submodule. No auto-merge: skim theme
+# diffs before merging (they ship JavaScript to every reader), and re-check PaperMod's
+# minimum Hugo version. Hugo itself is bumped by hand in .github/workflows/pages.yml.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: weekly

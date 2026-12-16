@@ -1,0 +1,76 @@
+name: Build and deploy
+
+# Pull requests: build only (fork PRs get a read-only token and no secrets).
+# Push to main: build, then deploy to GitHub Pages.
+# Never switch this to pull_request_target.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege by default; the deploy job alone gets Pages rights.
+permissions:
+  contents: read
+
+env:
+  # Single source of truth for the Hugo version (standard edition).
+  # Must stay >= PaperMod's minimum (themes/PaperMod/layouts/baseof.html; v0.158.0 today).
+  # Bump by PR so this build proves it, and update the README to match.
+  HUGO_VERSION: 0.172.3
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out with the theme submodule
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install Hugo (checksum-verified)
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          base="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+          tarball="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          sums="hugo_${HUGO_VERSION}_checksums.txt"
+          curl -fsSLO "${base}/${tarball}"
+          curl -fsSLO "${base}/${sums}"
+          grep " ${tarball}\$" "${sums}" | sha256sum --check --strict -
+          mkdir hugo-bin
+          tar -xzf "${tarball}" -C hugo-bin hugo
+          echo "${RUNNER_TEMP}/hugo-bin" >> "${GITHUB_PATH}"
+
+      - name: Build (drafts excluded, warnings fail the build)
+        env:
+          HUGO_ENVIRONMENT: production
+        run: |
+          hugo version
+          hugo --panicOnWarning --gc --minify
+
+      - name: Upload Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./public
+
+  deploy:
+    # Explicit guard (SR-3): deploy only for a push to main, never for a pull request.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # Serialize deploys: a newer push replaces a queued one, a running deploy is never cancelled.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
