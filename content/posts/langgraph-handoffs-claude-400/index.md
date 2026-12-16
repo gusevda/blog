@@ -3,7 +3,7 @@ title: 'LangGraph handoffs on Claude: fixing the thinking-block 400'
 date: 2026-12-16T18:00:00+01:00
 description: 'LangGraph handoff agents share one message history, which breaks Claude''s thinking-block signatures; a per-agent view in model-call middleware fixes it.'
 tags: ['langgraph', 'agents', 'context-engineering']
-draft: true
+draft: false
 ---
 
 My two-agent LangGraph handoff worked fine with fake models and failed on the third turn with
