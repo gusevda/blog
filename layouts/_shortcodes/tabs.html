@@ -1,0 +1,19 @@
+{{- /*
+  Tabbed content, no JavaScript: radio inputs drive which panel shows.
+  Usage:
+    {{< tabs >}}
+    {{< tab "Python" >}} ...fenced code... {{< /tab >}}
+    {{< tab "TypeScript" >}} ...fenced code... {{< /tab >}}
+    {{< /tabs >}}
+  Up to 6 tabs per group. The first tab is selected.
+*/ -}}
+{{- $inner := .Inner -}}
+{{- $labels := .Store.Get "labels" | default slice -}}
+{{- $group := printf "tabs-%d" .Ordinal -}}
+<div class="tabs">
+  {{- range $i, $label := $labels }}
+  <input type="radio" class="tabs-radio" name="{{ $group }}" id="{{ $group }}-{{ $i }}"{{ if eq $i 0 }} checked{{ end }}>
+  <label class="tabs-label" for="{{ $group }}-{{ $i }}">{{ $label }}</label>
+  {{- end }}
+  <div class="tabs-panels">{{ $inner }}</div>
+</div>

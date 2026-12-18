@@ -23,6 +23,11 @@ the shared history was causing.
 Tested on langchain 1.5.3, langgraph 1.3.1 and langchain-anthropic 1.9.0, with
 `claude-haiku-5-5`.
 
+If you only want the fix, it's packaged as
+[agent-middleware](https://github.com/gusevda/agent-middleware) (Python) and
+[agent-middleware-js](https://github.com/gusevda/agent-middleware-js) (LangChain.js). The
+[usage guide](/posts/agent-middleware/) covers install and options.
+
 ## The setup
 
 This is the handoff pattern from the

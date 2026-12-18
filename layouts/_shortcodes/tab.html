@@ -1,0 +1,4 @@
+{{- /* One panel of {{< tabs >}}. The label is the first argument. */ -}}
+{{- $label := .Get 0 | default (printf "Tab %d" (add .Ordinal 1)) -}}
+{{- .Parent.Store.Add "labels" (slice $label) -}}
+<div class="tab-panel">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
