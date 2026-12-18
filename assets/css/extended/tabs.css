@@ -64,7 +64,8 @@
 .tabs-radio:nth-of-type(4):checked ~ .tabs-label:nth-of-type(4),
 .tabs-radio:nth-of-type(5):checked ~ .tabs-label:nth-of-type(5),
 .tabs-radio:nth-of-type(6):checked ~ .tabs-label:nth-of-type(6) {
-  color: var(--theme);
+  /* --theme is dark in dark mode, so use a fixed light color on the code block background. */
+  color: rgb(236, 236, 236);
   background: var(--code-block-bg);
 }
 
