@@ -62,6 +62,16 @@ uses every day, and link out for background instead of retelling it.
   to need them.
 - **Code**: every code fence has a language tag (`text` for plain output). Snippets are
   minimal and come from real code, trimmed with an ellipsis comment such as `// ...`.
+- **Snippets use no unexplained names.** Don't leave an identifier the reader can't resolve,
+  such as a made-up helper that only shows where something goes. Drop it and say the
+  placement in a comment or the prose, or define it.
+- **The same snippet in several languages goes in tabs**, with the `tabs` and `tab`
+  shortcodes (`layouts/_shortcodes/`): `{{< tabs >}}`, then `{{< tab "Python" >}}` with a
+  fenced block and `{{< /tab >}}` for each language, then `{{< /tabs >}}`. First tab is
+  selected, up to 6 tabs.
+- **Links to code in someone's repo point at a tag or commit**, not a branch, so they don't
+  drift. A link to a repo's root or its docs can stay unpinned. External links open in a new
+  tab automatically (`layouts/_markup/render-link.html`); write them as plain Markdown links.
 - **End when the point is made.** An optional "what I'd do differently" or further-reading
   note is fine. A recap is not.
 
