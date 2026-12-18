@@ -1,0 +1,74 @@
+/* Tabbed content (layouts/_shortcodes/tabs.html): CSS-only, radio inputs pick the panel. */
+
+.post-content .tabs {
+  margin: 20px 0;
+}
+
+.tabs-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tabs-label {
+  display: inline-block;
+  padding: 6px 14px;
+  margin-right: 4px;
+  font-size: 14px;
+  color: var(--content);
+  background: var(--tertiary);
+  border-radius: var(--radius) var(--radius) 0 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tabs-label:hover {
+  color: var(--primary);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel > :first-child,
+.tab-panel .highlight {
+  margin-top: 0;
+}
+
+.tab-panel .highlight,
+.tab-panel .highlight pre {
+  margin-bottom: 0;
+}
+
+/* Square the top-left corner under the label row. The theme sets the radius with
+   .md-content .highlight:not(table), so match that specificity. */
+.md-content .tabs-panels .highlight:not(table),
+.md-content .tabs-panels .highlight pre,
+.md-content .tabs-panels pre {
+  border-top-left-radius: 0;
+}
+
+/* Selected tab: panel n shows when radio n is checked (up to 6 tabs). */
+.tabs-radio:nth-of-type(1):checked ~ .tabs-panels > .tab-panel:nth-child(1),
+.tabs-radio:nth-of-type(2):checked ~ .tabs-panels > .tab-panel:nth-child(2),
+.tabs-radio:nth-of-type(3):checked ~ .tabs-panels > .tab-panel:nth-child(3),
+.tabs-radio:nth-of-type(4):checked ~ .tabs-panels > .tab-panel:nth-child(4),
+.tabs-radio:nth-of-type(5):checked ~ .tabs-panels > .tab-panel:nth-child(5),
+.tabs-radio:nth-of-type(6):checked ~ .tabs-panels > .tab-panel:nth-child(6) {
+  display: block;
+}
+
+.tabs-radio:nth-of-type(1):checked ~ .tabs-label:nth-of-type(1),
+.tabs-radio:nth-of-type(2):checked ~ .tabs-label:nth-of-type(2),
+.tabs-radio:nth-of-type(3):checked ~ .tabs-label:nth-of-type(3),
+.tabs-radio:nth-of-type(4):checked ~ .tabs-label:nth-of-type(4),
+.tabs-radio:nth-of-type(5):checked ~ .tabs-label:nth-of-type(5),
+.tabs-radio:nth-of-type(6):checked ~ .tabs-label:nth-of-type(6) {
+  color: var(--theme);
+  background: var(--code-block-bg);
+}
+
+.tabs-radio:focus-visible + .tabs-label {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
